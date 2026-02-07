@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise for You</title>
+    <style>
+        /* Modern Gradient Background with Animation */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff758c, #ff7eb3, #764ba2, #667eea);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Container Styling */
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 450px;
+            width: 85%;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            animation: fadeIn 1.2s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hidden { display: none; }
+
+        /* Input & Button Styling */
+        input {
+            padding: 15px;
+            width: 80%;
+            border: none;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background: #fff;
+            color: #ff4d6d;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.4s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: #ff4d6d;
+            color: white;
+        }
+
+        /* Animated Rose */
+        .big-rose {
+            font-size: 110px;
+            display: inline-block;
+            margin: 20px 0;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        /* Gift Box Styles */
+        .gift-wrap {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+
+        .gift {
+            font-size: 60px;
+            cursor: pointer;
+            transition: 0.5s;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+
+        .gift:hover {
+            transform: scale(1.4) rotate(10deg);
+        }
+
+        #resultBox {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 18px;
+            font-style: italic;
+            border-left: 5px solid white;
+            display: none;
+        }
+
+        /* Falling Petals Animation */
+        .petal {
+            position: absolute;
+            color: #ffb7c5;
+            font-size: 20px;
+            user-select: none;
+            z-index: 1;
+            top: -10%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // Background petal effect
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.innerHTML = '🌸';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            petal.style.opacity = Math.random();
+            document.body.appendChild(petal);
+            setTimeout(() => { petal.remove(); }, 5000);
+        }
+        setInterval(createPetal, 300);
+    </script>
+
+    <div id="p1" class="container">
+        <h2 style="font-size: 28px;">Hello Gorgeous! ✨</h2>
+        <p>Aage badhne ke liye apna naam likhein:</p>
+        <input type="text" id="nameInp" placeholder="Enter your name here...">
+        <br>
+        <button onclick="toPage2()">Continue →</button>
+    </div>
+
+    <div id="p2" class="container hidden">
+        <h2 id="welcomeMsg"></h2>
+        <div class="big-rose">🌹</div>
+        <p style="font-size: 20px; font-weight: 300;">
+            Ye Rose sirf aapke liye, <br>
+            Kyuki aapki saadgi ka koi jawab nahi. <br>
+            Hamesha aise hi muskurate rahein!
+        </p>
+        <button onclick="toPage3()">Open Your Gifts 🎁</button>
+    </div>
+
+    <div id="p3" class="container hidden">
+        <h2 style="margin-bottom: 10px;">Select a Gift 🎁</h2>
+        <p>Har box mein ek special ehsas hai...</p>
+        <div class="gift-wrap">
+            <div class="gift" onclick="openGift(1)">🎁</div>
+            <div class="gift" onclick="openGift(2)">🎁</div>
+            <div class="gift" onclick="openGift(3)">🎁</div>
+        </div>
+        <div id="resultBox">
+            <p id="giftMessage"></p>
+        </div>
+    </div>
+
+    <script>
+        function toPage2() {
+            let n = document.getElementById('nameInp').value;
+            if(n.trim() === "") { alert("Please enter your name first!"); return; }
+            
+            document.getElementById('welcomeMsg').innerText = "For You, " + n + "!";
+            document.getElementById('p1').style.display = 'none';
+            document.getElementById('p2').classList.remove('hidden');
+        }
+
+        function toPage3() {
+            document.getElementById('p2').style.display = 'none';
+            document.getElementById('p3').classList.remove('hidden');
+        }
+
+        function openGift(num) {
+            let box = document.getElementById('resultBox');
+            let msg = document.getElementById('giftMessage');
+            
+            let specialMessages = [
+                "🍫 **Chocolate Box:** Zindagi ki mithas aap jaisi honi chahiye. Har pal mitha ho aur har din khushnuma!",
+                "💫 **Blessing Star:** Meri dua hai ki duniya ki har khushi aapke kadam chume aur aapka chehra hamesha chamakta rahe.",
+                "❤️ **Eternal Respect:** Aap ek behatreen insaan hain. Aapka sath hona kisi tohfe se kam nahi. Always be yourself!"
+            ];
+
+            msg.innerHTML = specialMessages[num-1];
+            box.style.display = 'block';
+            box.style.animation = "fadeIn 0.8s ease";
+        }
+    </script>
+
+</body>
+</html>
